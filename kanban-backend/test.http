@@ -1,0 +1,96 @@
+### REST API Client Tests for Kanban Backend
+### Use the "REST Client" extension in VS Code to run these requests.
+
+@baseUrl = http://localhost:5000/api
+@email = testuser@example.com
+@password = password123
+
+### 1. Register User
+# @name register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+
+### 2. Login User
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### (The JWT cookie will be automatically stored by the REST Client for subsequent requests)
+
+### 3. Get User Profile
+GET {{baseUrl}}/auth/profile
+
+###
+
+### 4. Create a Board
+# @name createBoard
+POST {{baseUrl}}/boards
+Content-Type: application/json
+
+{
+  "title": "My First Project Board"
+}
+
+### 
+
+@boardId = {{createBoard.response.body._id}}
+
+### 5. Get All User Boards
+GET {{baseUrl}}/boards
+
+###
+
+### 6. Get Single Board
+GET {{baseUrl}}/boards/{{boardId}}
+
+###
+
+### 7. Create a Task in the Board
+# @name createTask
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Set up Backend",
+  "description": "Initialize Node.js project with Express and MongoDB",
+  "priority": "High",
+  "status": "Todo",
+  "position": 1,
+  "boardId": "{{boardId}}"
+}
+
+###
+
+@taskId = {{createTask.response.body._id}}
+
+### 8. Get Board Tasks
+GET {{baseUrl}}/tasks/board/{{boardId}}
+
+###
+
+### 9. Move/Reorder Task
+PATCH {{baseUrl}}/tasks/{{taskId}}/move
+Content-Type: application/json
+
+{
+  "status": "In Progress",
+  "position": 2
+}
+
+###
+
+### 10. Logout User
+POST {{baseUrl}}/auth/logout

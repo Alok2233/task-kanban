@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#F4F7FC] text-gray-800 font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white bg-opacity-70 backdrop-blur-md border border-white border-opacity-50 shadow-glass;
+  }
+  
+  .glass-card {
+    @apply bg-white bg-opacity-80 backdrop-blur-sm rounded-xl border border-white border-opacity-60 shadow-soft transition-all duration-300;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-600;
+  }
+
+  /* Custom scrollbar for Kanban board */
+  .kanban-scroll::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+  .kanban-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .kanban-scroll::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full;
+  }
+  .kanban-scroll::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+}
